@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "6.0"
+  version: "6.1"
   # test_imessagecatalog and locales test_xmlfactory only hold abstract base
   # cases that zope.testrunner builds via test_suite(), so they are left out
   test_modules:
@@ -26,7 +26,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/z/zope.i18n/zope_i18n-${{ version }}.tar.gz
-  sha256: 93bd26a20c931cd5ac14c5f36fc3f62e4a98b37bb7ac7cc5e646cba34dac7dc8
+  sha256: f64c897ae53742a032203203b956bc5d0d1dab98ed299e2b5931a6b93437ec62
   patches:
     # compile .po files with msgfmt from gettext-tools instead of the
     # unmaintained python-gettext, as Debian does
@@ -45,7 +45,6 @@ requirements:
     - setuptools
   run:
     - python >=${{ python_min }}
-    - setuptools
     - gettext-tools
     - pytz
     - zope.deprecation
