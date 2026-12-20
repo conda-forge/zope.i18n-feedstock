@@ -45,7 +45,6 @@ requirements:
     - setuptools
   run:
     - python >=${{ python_min }}
-    - setuptools
     - gettext-tools
     - pytz
     - zope.deprecation

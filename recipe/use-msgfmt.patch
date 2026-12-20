@@ -1,13 +1,13 @@
---- a/setup.py
-+++ b/setup.py
-@@ -83,7 +83,6 @@
-     python_requires='>=3.9',
-     install_requires=[
-         'setuptools',
--        'python-gettext',
-         'pytz',
-         'zope.deprecation',
-         'zope.schema',
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -39,7 +39,6 @@ maintainers = [
+     {name = "Plone Foundation and contributors",email = "zope-dev@zope.dev"},
+ ]
+ dependencies = [
+-    "python-gettext",
+     "pytz",
+     "zope.deprecation",
+     "zope.schema",
 --- a/src/zope/i18n/compile.py
 +++ b/src/zope/i18n/compile.py
 @@ -1,15 +1,14 @@
@@ -19,8 +19,8 @@
  
 -from pythongettext.msgfmt import Msgfmt
 -from pythongettext.msgfmt import PoSyntaxError
- 
 -
+ 
  logger = logging.getLogger('zope.i18n')
  
  
@@ -29,7 +29,7 @@
  HAS_PYTHON_GETTEXT = True
  
  
-@@ -37,15 +36,14 @@
+@@ -37,15 +36,14 @@ def compile_mo_file(domain, lc_messages_path):
  
      if po_mtime > mo_mtime:
          try:
@@ -56,19 +56,17 @@
              logger.warning('Error while compiling %s (%s).', pofile, err)
 --- a/src/zope/i18n/testing.py
 +++ b/src/zope/i18n/testing.py
-@@ -17,10 +17,9 @@
+@@ -17,8 +17,7 @@ Unit test logic for setting up and tearing down basic infrastructure.
  This relies on :mod:`zope.publisher` being available.
  """
  import os.path
+-
+-from pythongettext.msgfmt import Msgfmt
 +import subprocess
  
--from pythongettext.msgfmt import Msgfmt
  
--
  def setUp(test=None):
-     import zope.component
-     from zope.publisher.browser import BrowserLanguages
-@@ -53,6 +52,7 @@
+@@ -53,6 +52,7 @@ def compile_po(mo_path):
      """If `mo_path` does not exist, compile its po file."""
      if not os.path.exists(mo_path):  # pragma: no cover
          po_path = mo_path.replace('.mo', '.po')
